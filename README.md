@@ -54,6 +54,6 @@ The homepage sorts projects by `date` (newest first) and matches search queries 
    ```
    Multi-page projects extend this strip to cross-link sibling pages — see `.claude/skills/slop-bucket-publish/SKILL.md` for the exact recipe.
 3. Append an entry to the `projects` array in `projects.json` (see the schema above).
-4. Commit and push. The homepage updates automatically.
+4. Commit and push a dev branch, share a preview, and wait for approval before merging to `main`. The homepage updates when `main` is published.
 
-(In Claude Code, just say "publish this HTML" — or run `/slop` / `/slop-bucket-publish` — and the slop-bucket-publish skill does all of this for you.)
+In Codex, invoke `$slop-bucket-publish` or ask to "publish this HTML to the Slop-Bucket". The repository skill is at `.agents/skills/slop-bucket-publish/SKILL.md`. Claude Code can continue using `.claude/skills/slop-bucket-publish/SKILL.md`.
