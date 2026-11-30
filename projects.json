@@ -2,9 +2,9 @@
   "projects": [
     {
       "slug": "slop",
-      "title": "SLOP — Synthetic Logic Oversight Panel",
-      "description": "A satirical oversight panel reviewing unintelligible AI nonsense, breaks with reality and engrammatic resilience.",
-      "tags": ["ai", "satire", "parody", "oversight"],
+      "title": "Synthetic Logic Oversight Panel",
+      "description": "",
+      "tags": [],
       "date": "2026-11-30",
       "path": "projects/slop/",
       "pages": []
