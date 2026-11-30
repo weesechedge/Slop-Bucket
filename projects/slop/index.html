@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Synthetic Logic Oversight Panel</title>
+<meta name="description" content="The SLOP is a group aiming to review and help navigate unintelligible AI nonsense.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23333'/%3E%3Crect x='4' y='4' width='8' height='8' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/lmmono10-regular.otf" as="font" type="font/otf" crossorigin>
+<link rel="preload" href="fonts/lmmonolt10-bold.otf" as="font" type="font/otf" crossorigin>
+<style>
+/* Latin Modern Mono: the typewriter face of LaTeX, and so of most
+   cryptography papers. */
+@font-face {
+  font-family: "Latin Modern Mono";
+  src: url("fonts/lmmono10-regular.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Latin Modern Mono";
+  src: url("fonts/lmmonolt10-bold.otf") format("opentype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --ground: #333;
+  --ink: #fff;
+  --rule: #999;
+  --muted: #aaa;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--ground);
+  color: var(--ink);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: "Latin Modern Mono", "CMU Typewriter Text", "Courier New", Courier, monospace;
+  font-size: 1rem;
+  line-height: 1.5;
+  font-synthesis: none;
+  /* Keeps light-on-dark text from thickening, so bold stays distinct. */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: var(--ink);
+  color: var(--ground);
+}
+
+/* A narrow centred column, 72 characters wide. */
+main {
+  max-width: calc(72ch + 3rem);
+  margin-inline: auto;
+  padding: clamp(3rem, 14vh, 7.5rem) 1.5rem 4rem;
+}
+
+h1,
+h2,
+p,
+ul {
+  margin: 0;
+  padding: 0;
+  font-size: inherit;
+}
+
+h1 {
+  font-size: 1.5rem;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+.mission {
+  margin-top: 1rem;
+  text-wrap: pretty;
+}
+
+.mission p + p {
+  margin-top: 0.75rem;
+}
+
+/* Links: a quiet gray underline that turns white on hover. */
+a {
+  color: inherit;
+  text-decoration-line: underline;
+  text-decoration-color: var(--rule);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+}
+
+a:hover {
+  text-decoration-color: currentColor;
+}
+
+a:focus-visible {
+  outline: 1px solid currentColor;
+  outline-offset: 3px;
+}
+
+section {
+  margin-top: 3rem;
+}
+
+h2 + * {
+  margin-top: 0.5rem;
+}
+
+.roll {
+  list-style: none;
+}
+
+.note {
+  margin-top: 1rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+  text-wrap: balance;
+}
+
+/* Narrow screens: affiliation sits under the name, indented. */
+.roll li + li {
+  margin-top: 0.5rem;
+}
+
+.roll .affiliation {
+  display: block;
+  padding-left: 2ch;
+}
+
+@media (min-width: 40rem) {
+  .roll {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    column-gap: 6ch;
+  }
+
+  .roll li {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: 24ch 1fr;
+    column-gap: 6ch;
+  }
+
+  @supports (grid-template-columns: subgrid) {
+    .roll li {
+      grid-template-columns: subgrid;
+    }
+  }
+
+  .roll li + li {
+    margin-top: 0;
+  }
+
+  .roll .affiliation {
+    padding-left: 0;
+  }
+}
+
+@media print {
+  :root {
+    --ground: #fff;
+    --ink: #000;
+  }
+
+  main {
+    padding-top: 0;
+  }
+}
+.roll, .roll li { display: block; }
+.roll .affiliation { padding-left: 2ch; }
+/* Reserve space for the fixed Slop-Bucket navigation strip. */
+body { padding-top: 44px; }
+@media print { nav[aria-label="Slop-Bucket"] { display: none; } body { padding-top: 0; } }
+</style>
+</head>
+<body>
+<nav aria-label="Slop-Bucket" style="position:fixed;top:0;left:0;right:0;z-index:9999;display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:9px 18px;background:#15171c;border-bottom:1px solid #2c313c;font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:12px;line-height:18px"><a href="../../index.html" style="color:#9aa0ab;text-decoration:none">Slop-Bucket</a><span style="color:#3a4150">/</span><span style="color:#e0903f;font-weight:600">SLOP</span></nav>
+<main>
+  <h1>Synthetic Logic Oversight Panel</h1>
+
+  <div class="mission">
+    <p>The SLOP is a group aiming to review and help navigate unintelligible AI nonsense.</p>
+    <p>We advise on how to disclose a break with reality, communicate with those too trusting of the word salad, and plan for engrammatic resilience.</p>
+    <p>If you would like to contribute, we would be glad to hear from you.</p>
+  </div>
+
+  <section aria-labelledby="statements">
+    <h2 id="statements">Statements</h2>
+    <p><a href="statements/1/index.html">Forthcoming statement</a></p>
+  </section>
+
+  <section class="members" aria-labelledby="members">
+    <h2 id="members">Members</h2>
+    <ul class="roll">
+      <li><span class="name"><a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ">weesechedge</a></span><span class="affiliation">Enron</span></li>
+    </ul>
+    <p class="note">Members serve in a personal capacity; affiliations are listed for identification only.</p>
+  </section>
+
+</main>
+</body>
+</html>

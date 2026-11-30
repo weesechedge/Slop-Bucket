@@ -1,6 +1,15 @@
 {
   "projects": [
     {
+      "slug": "slop",
+      "title": "SLOP — Synthetic Logic Oversight Panel",
+      "description": "A satirical oversight panel reviewing unintelligible AI nonsense, breaks with reality and engrammatic resilience.",
+      "tags": ["ai", "satire", "parody", "oversight"],
+      "date": "2026-11-30",
+      "path": "projects/slop/",
+      "pages": []
+    },
+    {
       "slug": "the-long-service",
       "title": "The Long Service",
       "description": "Slow television with a public sector job inside it. You're the conductor of a thirteen-hour Norwegian through service, drawn and scored live at one second per second — and also an EL1 whose working day sits on a laptop at seat 12A. Sit down at it and it fills the screen; pick it up and you keep walking the train, but everything takes two thirds longer. That's the whole trade. It all keeps running with the tab shut.",
