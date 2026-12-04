@@ -1,6 +1,15 @@
 {
   "projects": [
     {
+      "slug": "potato-clicker",
+      "title": "Potato Clicker",
+      "description": "An idle potato game for those unwilling to wait 12,026 years. Tap to harvest, buy upgrades, and work your way to Starch Baron.",
+      "tags": ["game", "idle", "clicker", "potato"],
+      "date": "2026-12-04",
+      "path": "projects/potato-clicker/",
+      "pages": []
+    },
+    {
       "slug": "slop",
       "title": "Synthetic Logic Oversight Panel",
       "description": "",

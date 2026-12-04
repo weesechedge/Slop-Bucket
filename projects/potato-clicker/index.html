@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f4ebd7">
+<title>Potato Clicker | Slop-Bucket</title>
+<style>
+:root{color-scheme:light;--paper:#f4ebd7;--ink:#292619;--muted:#655a41;--line:#cbb98c;--green:#35492e;--card:#fffaed;--gold:#efb851}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid #245b94;outline-offset:4px}
+main{width:min(100% - 2rem,64rem);margin:0 auto;padding:4.5rem 0 2rem}
+header{display:flex;justify-content:space-between;align-items:end;gap:1rem;padding-bottom:1.2rem;border-bottom:1px solid var(--line)}
+.kicker,.tag,.eyebrow{font:700 .72rem/1.4 ui-monospace,monospace;letter-spacing:.13em;text-transform:uppercase}
+.kicker,.eyebrow{color:var(--green)}
+h1,h2,p{margin:0}
+h1{font:700 clamp(2.45rem,8vw,5.2rem)/.99 Georgia,serif;letter-spacing:-.055em}
+h2{font:700 1.65rem/1.1 Georgia,serif}
+.tag{color:var(--muted);text-align:right;flex-shrink:0}
+.layout{display:grid;grid-template-columns:1.08fr 1fr;gap:1rem;margin:1rem 0}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:1rem}
+.field{min-height:26rem;text-align:center;padding:1.5rem 1rem 1.25rem;background:radial-gradient(ellipse at 50% 63%,#f3d997,transparent 63%),var(--card);overflow:hidden}
+.count{display:block;font:700 clamp(2.5rem,7vw,4.2rem)/1.1 Georgia,serif;font-variant-numeric:tabular-nums}
+.rates,.hint,.upgrade small,.foot{color:var(--muted)}
+.rates{font-size:.87rem;margin-top:.2rem}
+.harvest{position:relative;display:grid;place-items:center;width:min(78%,17rem);aspect-ratio:1.35;margin:.5rem auto 0;border:0;border-radius:50%;background:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.harvest svg{width:100%;height:100%;overflow:visible;transition:transform .12s}
+.harvest:hover svg{transform:scale(1.035) rotate(-2deg)}
+.harvest:active svg{transform:scale(.94) rotate(2deg)}
+.harvest span{position:absolute;bottom:.1rem;left:50%;transform:translateX(-50%);white-space:nowrap;background:var(--green);color:#fff9e8;padding:.38rem .85rem;border-radius:2rem;font-weight:700}
+.hint{font-size:.84rem;margin-top:.65rem}
+.shed{padding:1.15rem}
+.shed h2{margin:.18rem 0 1rem}
+.upgrade{width:100%;min-height:4.65rem;display:grid;grid-template-columns:2.35rem minmax(0,1fr) auto;gap:.65rem;align-items:center;text-align:left;margin:.55rem 0;padding:.55rem .6rem;border:1px solid #ab9254;border-radius:.65rem;background:#f8e6b4;touch-action:manipulation}
+.upgrade:not(:disabled):hover{background:#f3d690}
+.upgrade:disabled{cursor:default;background:#f8f2e3;border-color:#ded1af}
+.upgrade strong,.upgrade small{display:block}
+.upgrade small{line-height:1.3}
+.icon{display:grid;place-items:center;width:2.2rem;height:2.2rem;border-radius:.45rem;background:#efe1bb;font-size:1.1rem}
+.price{text-align:right;font-size:.84rem;font-weight:700;white-space:nowrap}
+.milestone{border-top:1px solid var(--line);padding-top:.85rem;margin-top:.95rem;font-size:.9rem}
+progress{width:100%;height:.65rem;accent-color:var(--green);display:block;margin-top:.45rem}
+.foot{display:flex;justify-content:space-between;gap:.5rem;align-items:center;font-size:.82rem}
+.reset{background:none;border:0;text-decoration:underline;min-height:44px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:720px){.layout{grid-template-columns:1fr}.tag{display:none}.field{min-height:0}.harvest{width:min(73%,13.5rem)}main{padding-top:3.7rem}.shed{padding:.9rem}}
+@media(prefers-reduced-motion:reduce){.harvest svg{transition:none}}
+</style>
+</head>
+<body>
+<nav aria-label="Slop-Bucket" style="position:fixed;top:0;left:0;right:0;z-index:9999;display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:9px 18px;background:#15171c;border-bottom:1px solid #2c313c;font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:12px"><a href="../../" style="color:#9aa0ab;text-decoration:none">Slop-Bucket</a><span aria-hidden="true" style="color:#737984">/</span><span style="color:#e0903f;font-weight:600">Potato Clicker</span></nav>
+<main>
+  <header><div><p class="kicker">The counterpoint to Potato Farmer</p><h1>Potato Clicker</h1></div><p class="tag">Available now<br>Not in 12,026 years</p></header>
+  <div class="layout">
+    <section class="panel field" aria-labelledby="stock-label">
+      <p class="eyebrow" id="stock-label">Potatoes in stock</p>
+      <span class="count" id="stock">0</span>
+      <p class="rates"><span id="per-tap">1</span> per tap &middot; <span id="per-second">0</span> per second</p>
+      <button class="harvest" id="harvest" type="button">
+        <svg aria-hidden="true" viewBox="0 0 278 198">
+          <ellipse cx="141" cy="152" rx="100" ry="14" fill="#8a571e" opacity=".19"/>
+          <path d="M48 110C36 85 55 62 81 59c24-2 26-18 49-23 39-9 63 10 81 19 25 13 35 38 24 58-9 17-17 17-44 24-30 8-64 19-97 10-24-6-38-18-46-37Z" fill="#dda254" stroke="#4b2c17" stroke-width="4"/>
+          <path d="M54 115c35 28 69 25 105 14 35-11 60-12 77-30-2 21-16 30-45 38-30 8-64 19-97 10-18-4-31-14-40-32Z" fill="#b87737" opacity=".72"/>
+          <path d="M73 78c13-12 25-7 36-16 9-7 22-12 35-11" fill="none" stroke="#f4c884" stroke-width="5" stroke-linecap="round"/>
+          <g fill="#8e552a"><ellipse cx="73" cy="108" rx="5" ry="3"/><ellipse cx="122" cy="124" rx="5" ry="3"/><ellipse cx="151" cy="63" rx="4" ry="3"/><ellipse cx="198" cy="110" rx="5" ry="3"/><ellipse cx="210" cy="79" rx="4" ry="3"/></g>
+          <g fill="#3b281a"><circle cx="117" cy="88" r="4"/><circle cx="164" cy="89" r="4"/></g>
+          <path d="M132 100q8 8 16 0" fill="none" stroke="#3b281a" stroke-width="3" stroke-linecap="round"/>
+          <path d="M23 71l9 4m-4-18 7 8m213 1 9-5m-7 17 10-1" stroke="#8b5f2d" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+        <span>Harvest potato</span>
+      </button>
+      <p class="hint" id="field-note">Tap to dig. Spend your haul in the shed.</p>
+    </section>
+    <section class="panel shed" aria-labelledby="shed-label">
+      <p class="eyebrow">Buy upgrades with potatoes</p><h2 id="shed-label">The shed</h2>
+      <div id="shop"></div>
+      <div class="milestone">
+        <p id="milestone-text">Next milestone: 25 lifetime potatoes</p>
+        <progress id="milestone-bar" aria-label="Lifetime potatoes toward next milestone" value="0" max="25"></progress>
+      </div>
+    </section>
+  </div>
+  <footer class="foot"><p id="save-note">Saves in this browser. Offline harvest is capped at 8 hours.</p><button id="reset" class="reset" type="button">Reset game</button></footer>
+  <p id="announcement" class="sr-only" role="status"></p>
+  <noscript><p>Enable JavaScript to play Potato Clicker.</p></noscript>
+</main>
+<script>
+"use strict";
+
+const upgrades = [
+  { name: "Hand trowel", icon: "🥄", base: 12, tap: 1, idle: 0, effect: "+1 potato per tap" },
+  { name: "Plant a row", icon: "🌱", base: 30, tap: 0, idle: 1, effect: "+1 potato per second" },
+  { name: "Start a co-op", icon: "🚜", base: 180, tap: 0, idle: 6, effect: "+6 potatoes per second" }
+];
+const milestones = [
+  [25, "First sack"], [100, "Market gardener"], [500, "Spud supplier"],
+  [2000, "Potato magnate"], [10000, "Starch baron"]
+];
+const saveKey = "slop-bucket-potato-clicker-v1";
+const maxOfflineSeconds = 8 * 60 * 60;
+const byId = (id) => document.getElementById(id);
+const format = (number) => Math.floor(number).toLocaleString("en-AU");
+const freshState = (time) => ({ stock: 0, lifetime: 0, owned: upgrades.map(() => 0), at: time });
+
+function loadState(time) {
+  try {
+    const saved = JSON.parse(localStorage.getItem(saveKey));
+    if (saved && Number.isFinite(saved.stock) && saved.stock >= 0
+      && Number.isFinite(saved.lifetime) && saved.lifetime >= saved.stock
+      && Number.isFinite(saved.at) && Array.isArray(saved.owned)
+      && saved.owned.length === upgrades.length
+      && saved.owned.every((count) => Number.isInteger(count) && count >= 0 && count <= 100)) {
+      return saved;
+    }
+  } catch {
+    // A blocked or invalid save must not prevent play.
+  }
+  return freshState(time);
+}
+
+function save() {
+  try {
+    localStorage.setItem(saveKey, JSON.stringify(state));
+  } catch {
+    byId("save-note").textContent = "Browser storage is unavailable. Progress will not survive a reload.";
+  }
+}
+
+const unitRate = (key) => upgrades.reduce((sum, item, index) => sum + item[key] * state.owned[index], 0);
+const price = (index) => Math.ceil(upgrades[index].base * 1.32 ** state.owned[index]);
+function earn(amount) {
+  state.stock += amount;
+  state.lifetime += amount;
+}
+function accrue(time) {
+  if (time <= state.at) return 0;
+  const elapsed = Math.min(maxOfflineSeconds, (time - state.at) / 1000);
+  const gained = elapsed * unitRate("idle");
+  earn(gained);
+  state.at = time;
+  return gained;
+}
+
+let state = loadState(Date.now());
+const away = accrue(Date.now());
+if (away >= 1) byId("field-note").textContent = "While you were away: +" + format(away) + " potatoes.";
+
+const shopRows = upgrades.map((item, index) => {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "upgrade";
+  button.innerHTML = '<span class="icon" aria-hidden="true"></span><span><strong></strong><small></small></span><span class="price"></span>';
+  button.querySelector(".icon").textContent = item.icon;
+  button.querySelector("strong").textContent = item.name;
+  button.addEventListener("click", () => {
+    accrue(Date.now());
+    const cost = price(index);
+    if (state.owned[index] >= 100 || state.stock < cost) return;
+    state.stock -= cost;
+    state.owned[index] += 1;
+    save();
+    draw(item.name + " bought.");
+  });
+  byId("shop").append(button);
+  return { button, detail: button.querySelector("small"), cost: button.querySelector(".price") };
+});
+
+let reached = milestones.filter(([target]) => state.lifetime >= target).length;
+function draw(action = "") {
+  byId("stock").textContent = format(state.stock);
+  byId("per-tap").textContent = format(1 + unitRate("tap"));
+  byId("per-second").textContent = format(unitRate("idle"));
+  shopRows.forEach(({ button, detail, cost }, index) => {
+    const owned = state.owned[index];
+    const capped = owned >= 100;
+    const needed = price(index);
+    button.disabled = capped || state.stock < needed;
+    detail.textContent = upgrades[index].effect + " · " + owned + " owned";
+    cost.textContent = capped ? "Maxed" : format(needed) + " 🥔";
+  });
+
+  const next = milestones.findIndex(([target]) => state.lifetime < target);
+  const completed = next < 0 ? milestones.length : next;
+  const badge = completed ? milestones[completed - 1][1] : "";
+  const target = milestones[Math.min(completed, milestones.length - 1)][0];
+  byId("milestone-text").textContent = (badge ? badge + " · " : "")
+    + (next < 0 ? "All milestones reached" : "Next at " + format(target) + " lifetime potatoes");
+  byId("milestone-bar").max = target;
+  byId("milestone-bar").value = Math.min(state.lifetime, target);
+  if (completed > reached) action += (action ? " " : "") + "Milestone unlocked: " + badge + ".";
+  if (action) byId("announcement").textContent = action;
+  reached = completed;
+}
+
+byId("harvest").addEventListener("click", () => {
+  accrue(Date.now());
+  earn(1 + unitRate("tap"));
+  save();
+  draw();
+});
+byId("reset").addEventListener("click", () => {
+  if (!window.confirm("Reset your potatoes and upgrades? This cannot be undone.")) return;
+  state = freshState(Date.now());
+  byId("field-note").textContent = "Tap to dig. Spend your haul in the shed.";
+  save();
+  draw("Game reset.");
+});
+document.addEventListener("visibilitychange", () => {
+  accrue(Date.now());
+  save();
+  if (!document.hidden) draw();
+});
+window.addEventListener("pagehide", () => { accrue(Date.now()); save(); });
+setInterval(() => {
+  if (!document.hidden) {
+    accrue(Date.now());
+    draw();
+  }
+}, 250);
+setInterval(() => {
+  if (!document.hidden) save();
+}, 5000);
+save();
+draw();
+</script>
+</body>
+</html>
