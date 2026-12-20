@@ -267,6 +267,23 @@
       "date": "2026-06-08",
       "path": "projects/welcome/",
       "pages": []
+    },
+    {
+      "slug": "slender-the-eighteen-roundabouts",
+      "title": "Slender: The Eighteen Roundabouts",
+      "description": "Hunt down eighteen roundabout signs in the Western Australian bush while a glowing traffic island hunts you and your ute enforces the speed limit.",
+      "tags": [
+        "game",
+        "horror",
+        "driving",
+        "Perth",
+        "roundabouts",
+        "mobile",
+        "WebGL"
+      ],
+      "date": "2026-12-20",
+      "path": "projects/slender-the-eighteen-roundabouts/",
+      "pages": []
     }
   ]
 }
